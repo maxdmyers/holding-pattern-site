@@ -1,0 +1,10 @@
+{
+  "name": "holding-pattern-site",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": true },
+  "routes": [
+    { "pattern": "playholdingpattern.com", "custom_domain": true },
+    { "pattern": "www.playholdingpattern.com", "custom_domain": true }
+  ]
+}
