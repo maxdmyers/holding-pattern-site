@@ -3,63 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Holding Pattern: Support</title>
+<title>Holding Pattern: Crowded Skies</title>
+<meta name="description" content="A line-drawing air traffic game for iPhone, iPad and iPhone Duo. Draw a route for each aircraft, keep them apart, and land them all. Twelve airfields. No ads.">
+<meta property="og:title" content="Holding Pattern: Crowded Skies">
+<meta property="og:description" content="Draw the routes. Clear the skies. A line-drawing air traffic game for iPhone, iPad and iPhone Duo.">
+<meta property="og:image" content="https://maxdmyers.github.io/holding-pattern-site/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#75C9F2">
 <link rel="icon" href="icon.png">
-<style>
-:root { color-scheme: light dark; --ink:#2b2d42; --bg:#f4f8fb; --card:#fff; --line:#d7dfe7; --link:#1d6fb8; }
-@media (prefers-color-scheme: dark) { :root { --ink:#e8ecf1; --bg:#151a22; --card:#1e2530; --line:#313b4a; --link:#7dbcf0; } }
-* { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 680px; margin: 0 auto; padding: 40px 20px 64px; }
-header { display:flex; align-items:center; gap:16px; margin-bottom: 28px; }
-header img { width:72px; height:72px; border-radius:16px; }
-h1 { font-size: 28px; line-height:1.2; margin:0; }
-h2 { font-size: 20px; margin: 32px 0 8px; }
-p, li { margin: 0 0 12px; }
-a { color: var(--link); }
-.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin: 20px 0; }
-footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:15px; opacity:.8; }
-nav a { margin-right:16px; }
-</style>
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+
+<header class="hero">
+  <div class="cloud cloud-a"></div><div class="cloud cloud-b"></div><div class="cloud cloud-c"></div>
+
+  <div class="logo">
+    <svg class="loop" viewBox="0 0 600 200" aria-hidden="true">
+      <path id="loop-path" d="M100 14 H500 A86 86 0 0 1 500 186 H100 A86 86 0 0 1 100 14 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 15"/>
+      <image href="sprites/plane_prop.svg" width="54" height="54" x="-27" y="-27">
+        <animateMotion dur="26s" repeatCount="indefinite" rotate="auto"><mpath href="#loop-path"/></animateMotion>
+      </image>
+      <image href="sprites/plane_jet.svg" width="54" height="54" x="-27" y="-27">
+        <animateMotion dur="26s" begin="-13s" repeatCount="indefinite" rotate="auto"><mpath href="#loop-path"/></animateMotion>
+      </image>
+    </svg>
+    <h1>Holding Pattern</h1>
+  </div>
+  <p class="banner">Crowded Skies</p>
+
+  <p class="lede">You are the only controller on duty, and the sky is getting busy. Draw a route for each aircraft, keep them apart, and land them all.</p>
+
+  <!-- When the game is in the App Store: replace this block with
+       <a class="store" href="https://apps.apple.com/app/id6848330593">Get it on the App Store</a> -->
+  <p class="store store-soon">Coming soon to the App Store</p>
+  <p class="terms">99¢, one time. For iPhone, iPad and iPhone Duo.</p>
+
+  <figure class="field">
+    <canvas id="field" width="960" height="480" role="img" aria-label="A small version of the game. Aircraft fly over a green airfield with one runway and one helicopter pad."></canvas>
+    <figcaption id="field-hint">Try it here. Drag from an aircraft to the white ring at the end of the runway. Helicopters go to the H.</figcaption>
+  </figure>
+</header>
+
 <main>
-<header><img src="icon.png" alt=""><h1>Holding Pattern: Support</h1></header>
 
-<p>Holding Pattern is a line-drawing air traffic game for iPhone and iPad. Draw a route for each aircraft, keep them apart, and land them all.</p>
+<section class="job">
+  <div class="wrap split">
+    <div>
+      <h2>One finger. One rule that ends the game.</h2>
+      <ul class="rules">
+        <li><img src="sprites/plane_prop.svg" alt="" width="48" height="48"><p><strong>Drag from an aircraft</strong> to draw its route. It follows your line.</p></li>
+        <li><img src="sprites/plane_jet.svg" alt="" width="48" height="48"><p><strong>End on the ring of its colour.</strong> Come in along the runway, from the end with the ring.</p></li>
+        <li><img src="sprites/boom.svg" alt="" width="48" height="48"><p><strong>Keep them apart.</strong> One collision ends your shift.</p></li>
+      </ul>
+    </div>
+    <figure class="shot"><img src="img/harbor.webp" alt="Sunny Harbor: three aircraft with routes drawn to two island runways and a helicopter pad" width="1311" height="603" loading="lazy"></figure>
+  </div>
+</section>
 
-<div class="card">
-<h2 style="margin-top:0">Get help</h2>
-<p>If something does not work, or you have a question or an idea, write to us here:</p>
-<p><a href="https://github.com/maxdmyers/holding-pattern-site/issues/new">Open a support request</a></p>
-<p>You need a free GitHub account to write a request. You can read the <a href="https://github.com/maxdmyers/holding-pattern-site/issues">open requests</a> without one. Please tell us your device, your iOS version, and what you did before the problem.</p>
-</div>
+<section class="airfields">
+  <div class="wrap">
+    <h2>Twelve airfields. Each one adds a problem.</h2>
+    <p class="intro">An airfield opens when you land enough aircraft in one game at the airfield before it. There are three stars to earn on each.</p>
 
-<h2>Common questions</h2>
+    <div class="board">
+      <div class="board-head"><span>Airfields</span><span>Opens at</span></div>
+      <ol>
+        <li><span class="n">1</span><span class="name">Meadow Field</span><span class="what">A gentle start</span><span class="at">Open</span></li>
+        <li><span class="n">2</span><span class="name">Lakeside</span><span class="what">Seaplanes that land on the lake</span><span class="at">12</span></li>
+        <li><span class="n">3</span><span class="name">Sunny Harbor</span><span class="what">The wind changes, and each runway opens from its other end</span><span class="at">18</span></li>
+        <li><span class="n">4</span><span class="name">Mountain Pass</span><span class="what">Two ridges that cost points to fly over</span><span class="at">15</span></li>
+        <li><span class="n">5</span><span class="name">Night Field</span><span class="what">The same job in the dark</span><span class="at">15</span></li>
+        <li><span class="n">6</span><span class="name">Dusty Crossing</span><span class="what">Two runways that cross</span><span class="at">22</span></li>
+        <li><span class="n">7</span><span class="name">Twin Parallels</span><span class="what">Two runways side by side</span><span class="at">18</span></li>
+        <li><span class="n">8</span><span class="name">Storm Front</span><span class="what">A storm cell that slows aircraft and blocks new routes</span><span class="at">18</span></li>
+        <li><span class="n">9</span><span class="name">Balloon Fiesta</span><span class="what">Balloons that you cannot move</span><span class="at">18</span></li>
+        <li><span class="n">10</span><span class="name">Metro Tower</span><span class="what">No-fly zones that come and go</span><span class="at">25</span></li>
+        <li><span class="n">11</span><span class="name">Coral Intl</span><span class="what">Heavy jets that need room to turn</span><span class="at">28</span></li>
+        <li><span class="n">12</span><span class="name">Rolling Deck</span><span class="what">Fighters and gunships on an aircraft carrier in rough sea</span><span class="at">30</span></li>
+      </ol>
+      <p class="board-foot">The number is the landings you need in one game at the airfield before. A winter airfield, North Pole, comes back each December.</p>
+    </div>
+  </div>
 
-<p><strong>How do I play?</strong><br>
-Drag from an aircraft to draw its route. End the route on the runway ring or the H pad of the same colour. Come in along the runway, from the end with the ring. The <strong>?</strong> button on the title screen shows the rules.</p>
+  <div class="strip" tabindex="0" aria-label="Screenshots of nine airfields">
+    <figure><img src="img/meadow.webp" alt="" width="1311" height="603" loading="lazy"><figcaption>Meadow Field</figcaption></figure>
+    <figure><img src="img/mountain.webp" alt="" width="1311" height="603" loading="lazy"><figcaption>Mountain Pass</figcaption></figure>
+    <figure><img src="img/night.webp" alt="" width="1311" height="603" loading="lazy"><figcaption>Night Field</figcaption></figure>
+    <figure><img src="img/twin.webp" alt="" width="1311" height="603" loading="lazy"><figcaption>Twin Parallels</figcaption></figure>
+    <figure><img src="img/stormfront.webp" alt="" width="1311" height="603" loading="lazy"><figcaption>Storm Front</figcaption></figure>
+    <figure><img src="img/fiesta.webp" alt="" width="1311" height="603" loading="lazy"><figcaption>Balloon Fiesta</figcaption></figure>
+    <figure><img src="img/coral.webp" alt="" width="1311" height="603" loading="lazy"><figcaption>Coral Intl</figcaption></figure>
+    <figure><img src="img/carrier.webp" alt="" width="1311" height="603" loading="lazy"><figcaption>Rolling Deck</figcaption></figure>
+  </div>
+</section>
 
-<p><strong>How do I open the next airfield?</strong><br>
-Each airfield opens when you land enough aircraft in one game at the airfield before it. A locked card shows the number you need.</p>
+<section class="duo">
+  <div class="wrap split">
+    <div>
+      <h2>Made for iPhone Duo.</h2>
+      <p>The old line-drawing games do not run on a folding phone. This one is made for it.</p>
+      <p><strong>Fold or unfold in the middle of a game.</strong> The game pauses and keeps every aircraft in its place.</p>
+      <p><strong>Open the phone half-way and stand it up.</strong> The top half becomes an arrivals board: the next five aircraft, the edge they come from, and how soon.</p>
+    </div>
+    <div class="devices">
+      <figure class="device open"><img src="img/duo-open.webp" alt="Rolling Deck on the open iPhone Duo" width="1400" height="985" loading="lazy"></figure>
+      <figure class="device half"><img src="img/duo-half-open.webp" alt="iPhone Duo half-open: an arrivals board on the top half, the game on the bottom half" width="900" height="1279" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
 
-<p><strong>Why did my route go away?</strong><br>
-When the wind changes, each runway opens from its other end, and routes to a runway are cancelled unless the aircraft is almost there. On the carrier, rough sea closes the deck for a short time. The aircraft shows "Go around". Draw a new route.</p>
+<section class="more">
+  <div class="wrap">
+    <h2>Seven kinds of aircraft, each with its own speed.</h2>
+    <ul class="fleet">
+      <li><img src="sprites/plane_prop.svg" alt="" width="72" height="72">Prop</li>
+      <li><img src="sprites/plane_jet.svg" alt="" width="72" height="72">Jet</li>
+      <li><span class="heli"><img src="sprites/heli.svg" alt="" width="72" height="72"><img class="rotor" src="sprites/rotor.svg" alt="" width="72" height="72"></span>Helicopter</li>
+      <li><img src="sprites/plane_seaplane.svg" alt="" width="72" height="72">Seaplane</li>
+      <li><img src="sprites/plane_heavy.svg" alt="" width="96" height="96">Heavy jet</li>
+      <li><img src="sprites/plane_fighter.svg" alt="" width="72" height="72">Fighter</li>
+      <li><span class="heli"><img src="sprites/heli_gunship.svg" alt="" width="72" height="72"><img class="rotor" src="sprites/rotor.svg" alt="" width="72" height="72"></span>Gunship</li>
+    </ul>
 
-<p><strong>How do I turn the music or the sounds off?</strong><br>
-Use the two round buttons at the top of the title screen. They are also on the pause screen.</p>
+    <ul class="also">
+      <li><strong>Priority flights.</strong> They are low on fuel and must land first.</li>
+      <li><strong>Thirty-six stars.</strong> Three on each airfield. The first one also unlocks fast forward there.</li>
+      <li><strong>Leaderboards.</strong> One for each airfield, on Game Center.</li>
+      <li><strong>Short lessons.</strong> One the first time each new thing happens, then never again.</li>
+      <li><strong>A summary after each game.</strong> Time, landings and priority flights.</li>
+      <li><strong>Music and sounds.</strong> Each has its own switch.</li>
+    </ul>
+  </div>
+</section>
 
-<p><strong>How do I see the lessons again?</strong><br>
-Tap the <strong>?</strong> button on the title screen, then "Show tips again".</p>
+<section class="promise">
+  <div class="wrap">
+    <p>No ads. No in-app purchases. No account. The game collects no data.</p>
+  </div>
+</section>
 
-<p><strong>My score is not on the leaderboard.</strong><br>
-Leaderboards use Apple's Game Center. Sign in to Game Center in the Settings app on your device, then play one more game.</p>
-
-<p><strong>How do I get a refund?</strong><br>
-Apple handles all payments and refunds. Go to <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
-
-<footer><nav><a href="./">Support</a><a href="privacy.html">Privacy policy</a></nav>
-<p>Holding Pattern is made by Max Myers.</p></footer>
 </main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="help" id="support">
+      <h2>Need help?</h2>
+      <p>The <a href="support.html">support page</a> has answers to common questions. If something does not work, <a href="https://github.com/maxdmyers/holding-pattern-site/issues/new">open a support request</a>.</p>
+    </div>
+    <nav><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></nav>
+    <p class="by">Holding Pattern is made by Max Myers.</p>
+  </div>
+</footer>
+
+<script src="field.js" defer></script>
 </body>
 </html>
