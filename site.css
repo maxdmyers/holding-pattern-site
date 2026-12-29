@@ -143,28 +143,11 @@ a.store:hover { transform: translateY(2px); box-shadow: 0 4px 0 rgba(43, 45, 66,
 .duo-item { container-type: inline-size; }
 .duo-item h3 { margin: 0; font-size: 1.3rem; line-height: 1.2; font-weight: 800; }
 .duo-item p { margin-top: 10px; max-width: 30em; color: #d9dbe8; }
-.duo-item figure { height: 94cqw; margin: 0 0 28px; display: grid; place-items: center; perspective: 260cqw; }
-.duo .key { background: linear-gradient(#b9bcc8, #565966); }
-
-.slab {
-  position: relative; width: 90%; padding: 1.5cqw; border-radius: 7cqw; background: #050506;
-  box-shadow: 0 0 0 .14cqw #c5c8d2, 0 0 0 .55cqw #3d3f49, 0 0 0 .68cqw #14151a, 0 6cqw 8cqw -2cqw rgba(0, 0, 0, .65);
-  transform: rotateX(8deg) rotateY(-11deg) rotateZ(-2.5deg);
-}
-.slab img { display: block; border-radius: 5.6cqw; }
-/* The fold line: you can only just see it. */
-.slab::after {
-  content: ""; position: absolute; top: 1.5cqw; bottom: 1.5cqw; left: 47%; width: 6%; pointer-events: none;
-  background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.07) 42%, rgba(255,255,255,.05) 58%, rgba(255,255,255,0));
-}
-.slab .key { height: .5cqw; top: -1.05cqw; border-radius: .3cqw .3cqw 0 0; }
-.slab .t1 { left: 70%; width: 5cqw; }
-.slab .t2 { left: 77%; width: 5cqw; }
-.slab .r1 { top: 28%; right: -1.05cqw; width: .5cqw; height: 9cqw; border-radius: 0 .3cqw .3cqw 0; background: linear-gradient(90deg, #565966, #b9bcc8); }
-
+.duo-item figure { height: 94cqw; margin: 0 0 28px; display: grid; place-items: center; }
+/* Each phone is one image. Browsers draw stacked 3D layers in the wrong order at some angles. */
+.duo-open img { width: 98cqw; max-width: none; height: auto; }
 /* Closed: the hinge is the long bottom edge. One image, like the half-open phone. */
 .duo-shut img { width: 74cqw; max-width: none; height: auto; }
-/* Browsers draw stacked 3D layers in the wrong order at this angle. */
 .duo-fold img { width: 92cqw; max-width: none; height: auto; }
 
 /* More */
