@@ -139,11 +139,11 @@ a.store:hover { transform: translateY(2px); box-shadow: 0 4px 0 rgba(43, 45, 66,
 .duo { background: var(--ink); color: #fff; overflow: hidden; }
 .duo .lede { margin: 20px 0 0; max-width: 30em; font-size: 1.25rem; font-weight: 600; }
 .duo-pair { display: grid; gap: 56px; margin-top: clamp(40px, 6vw, 72px); }
-@media (min-width: 860px) { .duo-pair { grid-template-columns: 1fr 1fr; gap: 72px; } }
+@media (min-width: 980px) { .duo-pair { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
 .duo-item { container-type: inline-size; }
-.duo-item h3 { margin: 0; font-size: 1.4rem; line-height: 1.2; font-weight: 800; }
+.duo-item h3 { margin: 0; font-size: 1.3rem; line-height: 1.2; font-weight: 800; }
 .duo-item p { margin-top: 10px; max-width: 30em; color: #d9dbe8; }
-.duo-item figure { height: 80cqw; margin: 0 0 28px; display: grid; place-items: center; perspective: 260cqw; }
+.duo-item figure { height: 94cqw; margin: 0 0 28px; display: grid; place-items: center; perspective: 260cqw; }
 .duo .key { background: linear-gradient(#b9bcc8, #565966); }
 
 .slab {
@@ -162,23 +162,42 @@ a.store:hover { transform: translateY(2px); box-shadow: 0 4px 0 rgba(43, 45, 66,
 .slab .t2 { left: 77%; width: 5cqw; }
 .slab .r1 { top: 28%; right: -1.05cqw; width: .5cqw; height: 9cqw; border-radius: 0 .3cqw .3cqw 0; background: linear-gradient(90deg, #565966, #b9bcc8); }
 
-.duo-item .duo-fold { place-items: start center; height: 86cqw; }
-.fold { position: relative; width: 70%; margin: 3cqw 0 0 7cqw; transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(-24deg); }
+/* Closed: the hinge is the long bottom edge. Square corners and a spine there, round corners at the top. */
+.slab.shut { width: 62%; padding: 1.3cqw 1.3cqw 2.5cqw; border-radius: 6.2cqw 6.2cqw 1cqw 1cqw; box-shadow: inset 0 0 0 .16cqw #8d909c; transform-style: preserve-3d; transform: rotateX(14deg) rotateY(-20deg) rotateZ(-3deg); }
+.slab.shut::after { top: auto; bottom: 0; left: 0; width: 100%; height: 1.7cqw; border-radius: 0 0 1cqw 1cqw; background: linear-gradient(#8d909c, #4a4c57 30%, #3a3c46 80%, #23242b); }
+.slab.shut img { border-radius: 5cqw 5cqw .7cqw .7cqw; }
+.slab.shut i { position: absolute; inset: 0; border-radius: inherit; background: #4a4c57; }
+.slab.shut i:nth-child(1) { transform: translateZ(-.5cqw); background: #6d707c; }
+.slab.shut i:nth-child(2) { transform: translateZ(-1cqw); }
+.slab.shut i:nth-child(3) { transform: translateZ(-1.5cqw); background: #1b1c22; }
+.slab.shut i:nth-child(4) { transform: translateZ(-2cqw); }
+.slab.shut i:nth-child(5) { transform: translateZ(-2.5cqw); background: #33353e; box-shadow: 0 5cqw 8cqw 0 rgba(0, 0, 0, .6); }
+.slab.shut .t1 { left: 16%; width: 7cqw; transform: translateZ(-.7cqw); }
+.slab.shut .l1, .slab.shut .l2 { left: -1cqw; width: .5cqw; height: 5.5cqw; top: 30%; border-radius: .3cqw 0 0 .3cqw; background: linear-gradient(90deg, #b9bcc8, #565966); transform: translateZ(-.7cqw); }
+.slab.shut .l2 { top: 46%; }
+.lens { position: absolute; left: 6.2%; top: 8%; width: 4.6%; aspect-ratio: 1; border-radius: 50%; background: #000; box-shadow: inset 0 0 0 .25cqw #1c2030; }
+.duo-item .duo-fold { place-items: start center; }
+.fold { position: relative; width: 68%; margin: 9cqw 0 0 6cqw; transform-style: preserve-3d; transform: rotateX(-20deg) rotateY(-26deg); }
 .leaf {
   aspect-ratio: 900 / 640; background: #050506 url("img/duo-half-open.webp") 0 0 / 100% 200% no-repeat;
   background-origin: content-box; background-clip: content-box; padding: 1.1cqw;
-  box-shadow: 0 0 0 .14cqw #c5c8d2, 0 0 0 .5cqw #3d3f49;
-  position: relative;
+  box-shadow: inset 0 0 0 .16cqw #8d909c;
+  position: relative; transform-style: preserve-3d;
 }
+/* Three layers behind each half give the body its thickness. */
+.leaf i { position: absolute; inset: 0; border-radius: inherit; background: #4a4c57; }
+.leaf i:nth-child(1) { transform: translateZ(-.45cqw); background: #6d707c; }
+.leaf i:nth-child(2) { transform: translateZ(-.9cqw); }
+.leaf i:nth-child(3) { transform: translateZ(-1.35cqw); background: #33353e; }
 .leaf::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
-.leaf.up { padding-bottom: 0; border-radius: 5cqw 5cqw 0 0; transform-origin: 50% 100%; transform: rotateX(12deg); }
-.leaf.up::after { border-radius: inherit; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,0) 60%, rgba(0,0,0,.28)); }
+.leaf.up { padding-bottom: 0; border-radius: 5cqw 5cqw 0 0; transform-origin: 50% 100%; transform: rotateX(24deg); }
+.leaf.up::after { border-radius: inherit; background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(0,0,0,0) 55%, rgba(0,0,0,.3)); }
 .leaf.down {
   position: absolute; left: 0; right: 0; top: 100%; padding-top: 0; border-radius: 0 0 5cqw 5cqw;
   background-position: 0 100%; transform-origin: 50% 0; transform: rotateX(90deg);
-  box-shadow: 0 0 0 .14cqw #c5c8d2, 0 0 0 .5cqw #3d3f49, 0 0 9cqw 2cqw rgba(0, 0, 0, .7);
 }
-.leaf.down::after { border-radius: inherit; background: linear-gradient(180deg, rgba(0,0,0,.3), rgba(0,0,0,0) 30%); }
+.leaf.down i:nth-child(3) { box-shadow: 0 0 8cqw 3cqw rgba(0, 0, 0, .6); }
+.leaf.down::after { border-radius: inherit; background: linear-gradient(180deg, rgba(0,0,0,.32), rgba(0,0,0,0) 28%); }
 
 /* More */
 .fleet { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: end; font-weight: 800; font-size: 1rem; text-align: center; }
