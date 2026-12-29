@@ -39,12 +39,18 @@
   <p class="lede">You are the only controller on duty, and the sky is getting busy. Draw a route for each aircraft, keep them apart, and land them all.</p>
 
   <!-- When the game is in the App Store: replace this block with
-       <a class="store" href="https://apps.apple.com/app/id6848330593">Get it on the App Store</a> -->
-  <p class="store store-soon">Coming soon to the App Store</p>
+       <a class="store" href="https://apps.apple.com/app/id6848330593">[keep the svg] Get it on the App Store</a> -->
+  <p class="store store-soon"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Coming soon to the App Store</p>
   <p class="terms">99¢, one time. For iPhone, iPad and iPhone Duo.</p>
 
   <figure class="field">
-    <canvas id="field" width="960" height="480" role="img" aria-label="A small version of the game. Aircraft fly over a green airfield with one runway and one helicopter pad."></canvas>
+    <div class="phone">
+      <span class="key k1"></span><span class="key k2"></span><span class="key k3"></span><span class="key k4"></span>
+      <div class="glass">
+        <canvas id="field" width="960" height="480" role="img" aria-label="A small version of the game on an iPhone. Aircraft fly over a green airfield with one runway and one helicopter pad."></canvas>
+        <span class="island"></span>
+      </div>
+    </div>
     <figcaption id="field-hint">Try it here. Drag from an aircraft to the white ring at the end of the runway. Helicopters go to the H.</figcaption>
   </figure>
 </header>
@@ -106,16 +112,30 @@
 </section>
 
 <section class="duo">
-  <div class="wrap split">
-    <div>
-      <h2>Made for iPhone Duo.</h2>
-      <p>The old line-drawing games do not run on a folding phone. This one is made for it.</p>
-      <p><strong>Fold or unfold in the middle of a game.</strong> The game pauses and keeps every aircraft in its place.</p>
-      <p><strong>Open the phone half-way and stand it up.</strong> The top half becomes an arrivals board: the next five aircraft, the edge they come from, and how soon.</p>
-    </div>
-    <div class="devices">
-      <figure class="device open"><img src="img/duo-open.webp" alt="Rolling Deck on the open iPhone Duo" width="1400" height="985" loading="lazy"></figure>
-      <figure class="device half"><img src="img/duo-half-open.webp" alt="iPhone Duo half-open: an arrivals board on the top half, the game on the bottom half" width="900" height="1279" loading="lazy"></figure>
+  <div class="wrap">
+    <h2>Made to fold.</h2>
+    <p class="lede">On iPhone Duo, closed is a pocket airfield. Open is the whole sky. Half-open is a control tower.</p>
+    <div class="duo-pair">
+      <div class="duo-item">
+        <figure class="duo-open" role="img" aria-label="Rolling Deck on the open iPhone Duo">
+          <div class="slab">
+            <span class="key t1"></span><span class="key t2"></span><span class="key r1"></span>
+            <img src="img/duo-open.webp" alt="" width="1400" height="985" loading="lazy">
+          </div>
+        </figure>
+        <h3>Open it in the middle of a game.</h3>
+        <p>The game pauses, and every aircraft stays where you left it. Now you have more sky to work with. Fold it shut again and nothing is lost.</p>
+      </div>
+      <div class="duo-item">
+        <figure class="duo-fold" role="img" aria-label="iPhone Duo half-open on a table: an arrivals board on the top half, the game on the bottom half">
+          <div class="fold">
+            <div class="leaf up"></div>
+            <div class="leaf down"></div>
+          </div>
+        </figure>
+        <h3>Stand it up and you have a tower.</h3>
+        <p>Open the phone half-way and put it on the table. You play on the bottom half. The top half is your arrivals board: the next five aircraft, the edge they come from, and how soon.</p>
+      </div>
     </div>
   </div>
 </section>
