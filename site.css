@@ -168,6 +168,7 @@ main > .promise { background: var(--prop); padding: clamp(40px, 6vw, 72px) 0; bo
 .foot { padding: 56px 0 64px; font-size: 1rem; }
 .foot h2 { font-size: 1.5rem; }
 .help p { margin-top: 10px; max-width: 36em; }
+.contact { font-weight: 800; overflow-wrap: anywhere; }
 .foot nav { margin-top: 36px; display: flex; gap: 24px; font-weight: 800; }
 .by { margin-top: 10px; color: var(--soft); }
 
