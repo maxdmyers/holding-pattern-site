@@ -77,6 +77,8 @@ h1 {
 a.store:hover { transform: translateY(2px); box-shadow: 0 4px 0 rgba(43, 45, 66, .35); }
 .store-soon { background: rgba(255, 255, 255, .7); color: var(--ink); border: 3px dashed var(--ink); box-shadow: none; }
 .store .apple { width: 1.25em; height: 1.25em; margin: -.3em .5em -.2em 0; vertical-align: middle; position: relative; top: -.08em; }
+/* Keep the label on one line on a phone. If large text makes it wrap, the lines are equal. */
+@media (max-width: 480px) { .store { padding-inline: 16px; font-size: min(1.125rem, 4.3vw); text-wrap: balance; } }
 .terms { position: relative; margin-top: 12px; font-size: 1rem; font-weight: 600; }
 
 .field { position: relative; max-width: 960px; margin: clamp(32px, 5vw, 56px) auto 0; }
