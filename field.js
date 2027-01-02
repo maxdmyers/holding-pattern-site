@@ -197,7 +197,7 @@
       // A runway route comes in along the runway, from the side of the ring.
       if (kinds[p.kind].to === 'runway') p.path.push({ x: end.x - 46, y: end.y });
       p.path.push({ x: end.x, y: end.y }); p.dest = true; drawing = null;
-      if (hint && !played) hint.textContent = 'That is the whole game. Now try it with five aircraft at once.';
+      if (hint && !played) hint.textContent = 'Nice landing. Now imagine five of them at once.';
       return;
     }
     const lastPt = p.path[p.path.length - 1] || p;
