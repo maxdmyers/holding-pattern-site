@@ -124,10 +124,16 @@ a.store:hover { transform: translateY(2px); box-shadow: 0 4px 0 rgba(43, 45, 66,
 .board .what { font-weight: 500; opacity: .85; }
 .board .at { text-align: right; font-weight: 900; font-variant-numeric: tabular-nums; color: #ffcc4d; }
 .board li:first-child .at { color: inherit; }
+.board-season { margin-top: 24px; }
+.board-season li, .board-season li:first-child { grid-template-columns: 11em 1fr auto; background: var(--row); color: inherit; }
+.board-season li:first-child .at { color: #ffcc4d; }
 .board-foot { margin: 16px 16px 0; font-size: 0.95rem; opacity: .7; max-width: 44em; }
 @media (max-width: 720px) {
   .board li { grid-template-columns: 2ch 1fr 4ch; }
   .board .what { grid-column: 2 / 4; grid-row: 2; }
+  .board-season li, .board-season li:first-child { grid-template-columns: 1fr; }
+  .board-season .what { grid-area: auto; }
+  .board-season .at { grid-row: 2; text-align: left; }
 }
 
 .strip {
